@@ -1,10 +1,10 @@
 {
-  "sync_id": "sync_1797364073",
-  "timestamp": "2026-12-15 19:47:52",
+  "sync_id": "sync_1797422052",
+  "timestamp": "2026-12-16 11:54:11",
   "status": "SUCCESS",
   "portal_connected": false,
   "commodities_synced": 10,
   "total_apmc_mandis": 40,
-  "arrival_date": "15-Dec-2026",
+  "arrival_date": "16-Dec-2026",
   "file_updated": "/home/runner/work/AgriAssistSMS/AgriAssistSMS/ml_service/mandi_market_data.json"
 }
