@@ -1,10 +1,9 @@
 "use client";
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Leaf, ArrowLeft, Shield, User, Sparkles, CheckCircle2 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Leaf, ArrowLeft, LogOut, PanelLeftClose, PanelLeftOpen, Menu } from 'lucide-react';
 import { Button } from './ui/button';
-import { Badge } from './ui/badge';
 import { useAppContext } from '@/context/AppContext';
 import {
   Tooltip,
@@ -13,15 +12,71 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-export function Header() {
-  const pathname = usePathname();
+interface HeaderProps {
+  sidebarOpen?: boolean;
+  onToggleSidebar?: () => void;
+  onToggleMobileSidebar?: () => void;
+}
+
+export function Header({
+  sidebarOpen = true,
+  onToggleSidebar,
+  onToggleMobileSidebar,
+}: HeaderProps) {
+  const router = useRouter();
   const { registeredFarmer } = useAppContext();
 
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } finally {
+      router.push('/admin/login');
+      router.refresh();
+    }
+  };
+
   return (
-    <header className="sticky top-0 z-50 py-3 px-4 md:px-8 bg-card/80 backdrop-blur-md border-b border-border/80 shadow-sm transition-all">
-      <div className="container mx-auto flex items-center justify-between gap-4">
-        {/* Left: Brand Identity */}
-        <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-50 py-3 px-4 md:px-6 bg-card/85 backdrop-blur-md border-b border-border/80 shadow-sm">
+      <div className="flex items-center justify-between gap-4">
+        {/* Left: Sidebar Toggle + Brand */}
+        <div className="flex items-center gap-2">
+          {/* Mobile menu button */}
+          {onToggleMobileSidebar && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onToggleMobileSidebar}
+              className="h-9 w-9 rounded-xl md:hidden text-muted-foreground hover:text-foreground"
+              aria-label="Open navigation menu"
+            >
+              <Menu className="h-5 w-5" />
+            </Button>
+          )}
+
+          {/* Desktop sidebar collapse toggle */}
+          {onToggleSidebar && (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={onToggleSidebar}
+                    className="h-9 w-9 rounded-xl hidden md:inline-flex text-muted-foreground hover:text-foreground"
+                    aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+                  >
+                    {sidebarOpen ? (
+                      <PanelLeftClose className="h-5 w-5" />
+                    ) : (
+                      <PanelLeftOpen className="h-5 w-5" />
+                    )}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>{sidebarOpen ? 'Close sidebar' : 'Open sidebar'}</TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          )}
+
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -38,29 +93,26 @@ export function Header() {
 
           <Link href="/dashboard" className="flex items-center gap-2.5 group">
             <div className="p-2 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors shadow-sm">
-              <Leaf className="text-primary w-5 h-5 transition-transform group-hover:scale-110" />
+              <Leaf className="text-primary w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-lg font-bold tracking-tight text-foreground">
-                  AgriAssist
-                </span>
-                <span className="text-xs font-semibold px-1.5 py-0.5 bg-primary/10 text-primary rounded-md font-mono">
-                  SMS
-                </span>
-              </div>
+            <div className="flex items-center gap-2">
+              <span className="text-lg font-bold tracking-tight text-foreground">
+                AgriAssist
+              </span>
+              <span className="text-xs font-semibold px-1.5 py-0.5 bg-primary/10 text-primary rounded-md font-mono">
+                SMS
+              </span>
             </div>
           </Link>
         </div>
 
-        {/* Center/Right: Active Farmer Status & Portal Switcher */}
+        {/* Right: Active Farmer Status & Portal Switcher */}
         <div className="flex items-center gap-3">
-          {/* Registered Farmer Status Pill */}
           {registeredFarmer ? (
             <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-primary/5 border border-primary/20 rounded-full text-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-muted-foreground">Active Farmer:</span>
-              <strong className="text-foreground font-semibold max-w-[130px] truncate">
+              <span className="text-muted-foreground">Active:</span>
+              <strong className="text-foreground font-semibold max-w-[140px] truncate">
                 {registeredFarmer.name}
               </strong>
             </div>
@@ -71,32 +123,15 @@ export function Header() {
             </div>
           )}
 
-          {/* Quick Portal Switcher Pills */}
-          <div className="flex items-center p-1 bg-muted/80 rounded-xl border border-border text-xs font-medium">
-            <Link
-              href="/dashboard"
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${
-                !pathname.startsWith('/farmer')
-                  ? 'bg-card text-foreground font-semibold shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              <Shield className="w-3.5 h-3.5 text-primary" />
-              <span>Admin</span>
-            </Link>
-
-            <Link
-              href="/farmer"
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${
-                pathname.startsWith('/farmer')
-                  ? 'bg-card text-foreground font-semibold shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              <User className="w-3.5 h-3.5 text-primary" />
-              <span>Farmer</span>
-            </Link>
-          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleLogout}
+            className="rounded-xl gap-1.5 text-xs font-semibold"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Log out</span>
+          </Button>
         </div>
       </div>
     </header>

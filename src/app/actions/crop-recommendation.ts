@@ -15,9 +15,14 @@ export async function getCropRecommendationAction(
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 1500);
 
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (process.env.ML_SERVICE_API_KEY) {
+      headers['X-API-Key'] = process.env.ML_SERVICE_API_KEY;
+    }
+
     const response = await fetch(`${ML_SERVICE_URL}/predict/crop`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify(input),
       signal: controller.signal,
     });
@@ -26,14 +31,32 @@ export async function getCropRecommendationAction(
     if (response.ok) {
       const data = await response.json();
       const inAppResult = predictOptimalCrops(input);
+      const apiTop: Array<{ crop: string; confidence: number }> = Array.isArray(data.top_recommendations)
+        ? data.top_recommendations
+        : [];
+
+      const mergedTopCrops = apiTop.length > 0
+        ? apiTop.map((rec) => {
+            const existing = inAppResult.topCrops.find(
+              (r) => r.crop.toLowerCase() === rec.crop.toLowerCase()
+            );
+            return {
+              ...(existing || inAppResult.topCrops[0]),
+              crop: rec.crop,
+              confidence: rec.confidence,
+            };
+          })
+        : inAppResult.topCrops;
 
       return {
         ...inAppResult,
+        topCrops: mergedTopCrops,
+        primaryRecommendation: mergedTopCrops[0] || inAppResult.primaryRecommendation,
         modelMetadata: {
-          algorithm: 'Python Scikit-Learn RandomForestClassifier (Live FastAPI Service)',
+          algorithm: data.model || 'Python Scikit-Learn RandomForestClassifier (Live FastAPI Service)',
           featuresUsed: ['N', 'P', 'K', 'temperature', 'humidity', 'ph', 'rainfall'],
           inferenceTimeMs: inAppResult.modelMetadata.inferenceTimeMs,
-          trainingDataset: 'Authentic Kaggle Crop Recommendation Dataset (2,200 records - 99.55% accuracy)',
+          trainingDataset: `${data.dataset_source || 'Kaggle Crop Recommendation Dataset'}${data.dataset_rows ? ` (${data.dataset_rows} records)` : ''}${data.cv_mean ? ` - ${data.cv_mean}% 5-fold CV` : ''}`,
         },
       };
     }

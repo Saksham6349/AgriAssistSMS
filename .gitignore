@@ -58,3 +58,6 @@ __pycache__/
 venv/
 ENV/
 env/
+
+# local test data
+sample_farmers_100.csv

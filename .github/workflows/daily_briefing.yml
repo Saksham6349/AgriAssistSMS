@@ -1,0 +1,21 @@
+name: Daily Automated Farmer Briefing (06:30 AM IST)
+
+on:
+  schedule:
+    # 01:00 UTC = 06:30 AM IST every morning
+    - cron: '0 1 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+
+jobs:
+  send-daily-briefing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Daily Multilingual Briefing API
+        run: |
+          if [ -z "${{ secrets.ADMIN_SITE_URL }}" ] || [ -z "${{ secrets.CRON_SECRET }}" ]; then
+            echo "Skipping: ADMIN_SITE_URL and CRON_SECRET repository secrets are not configured yet."
+            exit 0
+          fi
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "${{ secrets.ADMIN_SITE_URL }}/api/cron/daily-briefing"

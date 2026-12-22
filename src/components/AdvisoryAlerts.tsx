@@ -82,8 +82,9 @@ export function AdvisoryAlerts() {
     
     startGenerateTransition(async () => {
       try {
+        const locationLabel = [registeredFarmer.village, registeredFarmer.district, registeredFarmer.state].filter(Boolean).join(', ');
         const res = await generateAdvisoryAlert({
-          location: `${registeredFarmer.village}, ${registeredFarmer.district}`,
+          location: locationLabel,
           crop: registeredFarmer.crop,
         });
         if (res?.alert) {

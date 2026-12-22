@@ -1,11 +1,17 @@
 "use client";
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Leaf, Languages, ArrowLeft, Shield, User, PhoneCall } from 'lucide-react';
+import {
+  Leaf,
+  Languages,
+  ArrowLeft,
+  PhoneCall,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Menu,
+} from 'lucide-react';
 import { useFarmerAppContext } from '@/context/FarmerAppContext';
 import { useAppContext } from '@/context/AppContext';
-import { useTranslation } from '@/hooks/useTranslation';
 import {
   Select,
   SelectContent,
@@ -21,18 +27,61 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-export function FarmerHeader() {
-  const pathname = usePathname();
+interface FarmerHeaderProps {
+  sidebarOpen?: boolean;
+  onToggleSidebar?: () => void;
+  onToggleMobileSidebar?: () => void;
+}
+
+export function FarmerHeader({
+  sidebarOpen = true,
+  onToggleSidebar,
+  onToggleMobileSidebar,
+}: FarmerHeaderProps) {
   const farmerContext = useFarmerAppContext();
   const { registeredFarmer } = useAppContext();
   const { language = 'English', setLanguage = () => {}, availableLanguages = {} } = farmerContext || {};
-  const { t } = useTranslation();
 
   return (
-    <header className="sticky top-0 z-50 py-3 px-4 md:px-8 bg-card/80 backdrop-blur-md border-b border-border/80 shadow-sm transition-all">
-      <div className="container mx-auto flex items-center justify-between gap-4">
-        {/* Left: Brand Identity & Back */}
-        <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-50 py-3 px-4 md:px-6 bg-card/85 backdrop-blur-md border-b border-border/80 shadow-sm">
+      <div className="flex items-center justify-between gap-3">
+        {/* Left: Sidebar Toggle + Brand */}
+        <div className="flex items-center gap-2">
+          {onToggleMobileSidebar && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onToggleMobileSidebar}
+              className="h-9 w-9 rounded-xl md:hidden text-muted-foreground hover:text-foreground"
+              aria-label="Open navigation menu"
+            >
+              <Menu className="h-5 w-5" />
+            </Button>
+          )}
+
+          {onToggleSidebar && (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={onToggleSidebar}
+                    className="h-9 w-9 rounded-xl hidden md:inline-flex text-muted-foreground hover:text-foreground"
+                    aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+                  >
+                    {sidebarOpen ? (
+                      <PanelLeftClose className="h-5 w-5" />
+                    ) : (
+                      <PanelLeftOpen className="h-5 w-5" />
+                    )}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>{sidebarOpen ? 'Close sidebar' : 'Open sidebar'}</TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          )}
+
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -49,49 +98,43 @@ export function FarmerHeader() {
 
           <Link href="/farmer" className="flex items-center gap-2.5 group">
             <div className="p-2 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors shadow-sm">
-              <Leaf className="text-primary w-5 h-5 transition-transform group-hover:scale-110" />
+              <Leaf className="text-primary w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-lg font-bold tracking-tight text-foreground">
-                  AgriAssist
-                </span>
-                <span className="text-xs font-semibold px-2 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-md font-mono">
-                  Farmer Portal
-                </span>
-              </div>
+            <div className="flex items-center gap-2">
+              <span className="text-lg font-bold tracking-tight text-foreground">
+                AgriAssist
+              </span>
+              <span className="text-xs font-semibold px-2 py-0.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 rounded-md hidden sm:inline">
+                Farmer
+              </span>
             </div>
           </Link>
         </div>
 
-        {/* Right: Language Selector & Portal Switcher */}
-        <div className="flex items-center gap-3">
-          {/* Kisan Call Centre Toll-Free Button */}
+        {/* Right: Helpline, Language & Portal Switcher */}
+        <div className="flex items-center gap-2.5">
           <a
             href="tel:18001801551"
-            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 rounded-xl text-xs font-semibold hover:bg-emerald-500/20 transition-all"
+            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20 rounded-xl text-xs font-semibold hover:bg-emerald-100/70 transition-colors"
             title="National Kisan Call Centre (24x7 Toll Free)"
           >
             <PhoneCall className="w-3.5 h-3.5" />
-            <span>Kisan Helpline 1800-180-1551</span>
+            <span>1800-180-1551</span>
           </a>
 
-          {/* Active Farmer Indicator */}
           {registeredFarmer && (
-            <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-primary/5 border border-primary/20 rounded-full text-xs">
+            <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-primary/5 border border-primary/20 rounded-full text-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-muted-foreground">Farmer:</span>
               <strong className="text-foreground font-semibold max-w-[120px] truncate">
                 {registeredFarmer.name}
               </strong>
             </div>
           )}
 
-          {/* Multilingual Selector */}
-          <div className="flex items-center gap-1 px-2.5 py-1 bg-muted/80 border border-border rounded-xl text-xs">
-            <Languages className="h-3.5 w-3.5 text-primary" />
+          <div className="flex items-center gap-1 px-2 py-1 bg-muted/80 border border-border rounded-xl text-xs">
+            <Languages className="h-3.5 w-3.5 text-primary shrink-0" />
             <Select value={language} onValueChange={setLanguage}>
-              <SelectTrigger className="h-7 border-0 bg-transparent text-xs font-medium text-foreground shadow-none focus:ring-0 px-1.5 gap-1">
+              <SelectTrigger className="h-7 border-0 bg-transparent text-xs font-medium text-foreground shadow-none focus:ring-0 px-1 gap-1">
                 <SelectValue placeholder="Language" />
               </SelectTrigger>
               <SelectContent align="end">
@@ -104,24 +147,7 @@ export function FarmerHeader() {
             </Select>
           </div>
 
-          {/* Portal Switcher */}
-          <div className="flex items-center p-1 bg-muted/80 rounded-xl border border-border text-xs font-medium">
-            <Link
-              href="/dashboard"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground transition-all"
-            >
-              <Shield className="w-3.5 h-3.5 text-primary" />
-              <span className="hidden sm:inline">Admin</span>
-            </Link>
-
-            <Link
-              href="/farmer"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card text-foreground font-semibold shadow-sm transition-all"
-            >
-              <User className="w-3.5 h-3.5 text-primary" />
-              <span>Farmer</span>
-            </Link>
-          </div>
+          {/* Portal Switcher removed from Farmer portal so farmers only see farmer tools */}
         </div>
       </div>
     </header>

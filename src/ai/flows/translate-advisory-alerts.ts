@@ -51,7 +51,7 @@ const translateAdvisoryAlertsFlow = ai.defineFlow(
     }
 
     try {
-      const {output} = await translateAdvisoryAlertsPrompt(input, { model: 'googleai/gemini-2.0-flash' });
+      const {output} = await translateAdvisoryAlertsPrompt(input, { model: 'googleai/gemini-4-helium' });
       return output || { translatedText: input.text };
     } catch (error: any) {
       console.error('translateAdvisoryAlertsFlow error:', error?.message || error);

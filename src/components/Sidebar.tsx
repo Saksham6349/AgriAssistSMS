@@ -14,8 +14,11 @@ import {
   LifeBuoy,
   Sprout,
   UserCheck,
+  Users,
+  ShieldCheck,
   MapPin,
   Phone,
+  X,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -29,8 +32,6 @@ interface NavItem {
   labelKey: string;
   defaultLabel: string;
   icon: React.ComponentType<{ className?: string }>;
-  badge?: string;
-  badgeColor?: string;
   adminOnly?: boolean;
 }
 
@@ -39,7 +40,13 @@ interface NavSection {
   items: NavItem[];
 }
 
-export function Sidebar() {
+interface SidebarProps {
+  isOpen?: boolean;
+  mobileOpen?: boolean;
+  onCloseMobile?: () => void;
+}
+
+export function Sidebar({ isOpen = true, mobileOpen = false, onCloseMobile }: SidebarProps) {
   const pathname = usePathname();
   const { t } = useTranslation();
   const { registeredFarmer } = useAppContext();
@@ -51,7 +58,6 @@ export function Sidebar() {
 
   const isFarmerPortal = pathname.startsWith('/farmer');
 
-  // Categorized navigation items
   const navSections: NavSection[] = [
     {
       title: 'Core Services',
@@ -62,40 +68,41 @@ export function Sidebar() {
           defaultLabel: 'Dashboard',
           icon: LayoutDashboard,
         },
-      ],
-    },
-    {
-      title: 'Machine Learning & AI',
-      items: [
         {
-          href: isFarmerPortal ? '/farmer/crop-recommendation' : '/crop-recommendation',
-          labelKey: 'sidebar.cropRecommendation',
-          defaultLabel: 'Crop Recommendation',
-          icon: Sprout,
-          badge: 'ML 99.5%',
-          badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-        },
-        {
-          href: isFarmerPortal ? '/farmer/diagnosis' : '/diagnosis',
-          labelKey: 'sidebar.diagnosis',
-          defaultLabel: 'Crop Diagnosis',
-          icon: Stethoscope,
-          badge: 'CV Model',
-          badgeColor: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
-        },
-        {
-          href: '/chat',
-          labelKey: 'sidebar.chat',
-          defaultLabel: 'Chat Assistant',
-          icon: Bot,
-          badge: 'Gemini',
-          badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400',
+          href: '/farmers',
+          labelKey: 'sidebar.farmers',
+          defaultLabel: 'Farmers & Groups',
+          icon: Users,
           adminOnly: true,
         },
       ],
     },
     {
-      title: 'Advisory & Field Insights',
+      title: 'Farm Tools',
+      items: [
+        {
+          href: isFarmerPortal ? '/farmer/crop-recommendation' : '/crop-recommendation',
+          labelKey: 'sidebar.cropRecommendation',
+          defaultLabel: 'Crop & Soil Guide',
+          icon: Sprout,
+        },
+        {
+          href: isFarmerPortal ? '/farmer/diagnosis' : '/diagnosis',
+          labelKey: 'sidebar.diagnosis',
+          defaultLabel: 'Crop Health Check',
+          icon: Stethoscope,
+        },
+        {
+          href: '/chat',
+          labelKey: 'sidebar.chat',
+          defaultLabel: 'Farm Help Chat',
+          icon: Bot,
+          adminOnly: true,
+        },
+      ],
+    },
+    {
+      title: 'Weather & Markets',
       items: [
         {
           href: isFarmerPortal ? '/farmer/weather' : '/weather',
@@ -106,16 +113,14 @@ export function Sidebar() {
         {
           href: isFarmerPortal ? '/farmer/advisory' : '/advisory',
           labelKey: 'sidebar.advisory',
-          defaultLabel: 'Advisory Alerts',
+          defaultLabel: 'SMS Advisories',
           icon: MessageSquareWarning,
         },
         {
           href: isFarmerPortal ? '/farmer/market-prices' : '/market-prices',
           labelKey: 'sidebar.market',
-          defaultLabel: 'Market Prices',
+          defaultLabel: 'Mandi Prices',
           icon: TrendingUp,
-          badge: 'Mandi',
-          badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
         },
       ],
     },
@@ -129,6 +134,13 @@ export function Sidebar() {
           icon: History,
         },
         {
+          href: '/admins',
+          labelKey: 'sidebar.admins',
+          defaultLabel: 'Admin Team',
+          icon: ShieldCheck,
+          adminOnly: true,
+        },
+        {
           href: isFarmerPortal ? '/farmer/help' : '/help',
           labelKey: 'sidebar.help',
           defaultLabel: 'Help Center',
@@ -138,28 +150,13 @@ export function Sidebar() {
     },
   ];
 
-  if (!isMounted) {
-    return (
-      <aside className="w-64 border-r p-4 hidden md:block bg-card/60 backdrop-blur-sm sticky top-16 h-[calc(100vh-4rem)]">
-        <div className="flex flex-col space-y-3">
-          {[...Array(8)].map((_, i) => (
-            <Skeleton key={i} className="h-10 w-full rounded-xl" />
-          ))}
-        </div>
-      </aside>
-    );
-  }
-
-  return (
-    <aside className="w-64 border-r border-border/80 p-3 hidden md:flex flex-col justify-between bg-card/50 backdrop-blur-sm sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto">
-      {/* Navigation Groups */}
+  const renderContent = (closeOnClick = false) => (
+    <div className="flex flex-col justify-between h-full">
       <div className="space-y-5">
-        {navSections.map((section, sIdx) => {
-          // Filter out admin-only items if in farmer portal
+        {navSections.map((section) => {
           const visibleItems = section.items.filter(
-            item => !item.adminOnly || !isFarmerPortal
+            (item) => !item.adminOnly || !isFarmerPortal
           );
-
           if (visibleItems.length === 0) return null;
 
           return (
@@ -169,7 +166,7 @@ export function Sidebar() {
               </span>
 
               <nav className="space-y-0.5 pt-1">
-                {visibleItems.map(item => {
+                {visibleItems.map((item) => {
                   const isActive = pathname === item.href;
                   const Icon = item.icon;
 
@@ -184,25 +181,13 @@ export function Sidebar() {
                           ? 'bg-primary text-primary-foreground font-semibold shadow-sm hover:bg-primary/95 hover:text-primary-foreground'
                           : 'text-muted-foreground hover:text-foreground hover:bg-muted/80'
                       )}
+                      onClick={() => {
+                        if (closeOnClick && onCloseMobile) onCloseMobile();
+                      }}
                     >
-                      <Link href={item.href} className="flex items-center justify-between w-full">
-                        <div className="flex items-center gap-2.5 truncate">
-                          <Icon className={cn('h-4 w-4 shrink-0', isActive ? 'text-primary-foreground' : 'text-muted-foreground')} />
-                          <span className="truncate">{t(item.labelKey, item.defaultLabel)}</span>
-                        </div>
-
-                        {item.badge && (
-                          <span
-                            className={cn(
-                              'text-[9px] font-bold px-1.5 py-0.5 rounded-full ml-1 shrink-0',
-                              isActive
-                                ? 'bg-primary-foreground/20 text-primary-foreground'
-                                : item.badgeColor
-                            )}
-                          >
-                            {item.badge}
-                          </span>
-                        )}
+                      <Link href={item.href} className="flex items-center gap-2.5 w-full truncate">
+                        <Icon className={cn('h-4 w-4 shrink-0', isActive ? 'text-primary-foreground' : 'text-muted-foreground')} />
+                        <span className="truncate">{t(item.labelKey, item.defaultLabel)}</span>
                       </Link>
                     </Button>
                   );
@@ -213,7 +198,6 @@ export function Sidebar() {
         })}
       </div>
 
-      {/* Active Farmer Footer Card */}
       {registeredFarmer && (
         <div className="mt-4 p-3 bg-gradient-to-br from-primary/5 via-primary/10 to-transparent border border-primary/20 rounded-2xl shadow-sm">
           <div className="flex items-center gap-2 mb-1.5">
@@ -228,7 +212,9 @@ export function Sidebar() {
           <div className="space-y-1 text-[11px] text-muted-foreground font-medium pl-1">
             <div className="flex items-center gap-1.5 truncate">
               <MapPin className="w-3 h-3 text-primary shrink-0" />
-              <span className="truncate">{registeredFarmer.district || registeredFarmer.village}</span>
+              <span className="truncate">
+                {[registeredFarmer.village, registeredFarmer.district, registeredFarmer.state].filter(Boolean).join(', ')}
+              </span>
             </div>
             <div className="flex items-center gap-1.5">
               <Phone className="w-3 h-3 text-primary shrink-0" />
@@ -244,6 +230,60 @@ export function Sidebar() {
           </div>
         </div>
       )}
-    </aside>
+    </div>
+  );
+
+  if (!isMounted) {
+    return (
+      <aside className={cn(
+        'border-r p-4 hidden md:block bg-card/60 backdrop-blur-sm sticky top-16 h-[calc(100vh-4rem)] transition-all duration-200',
+        isOpen ? 'w-64' : 'w-0 p-0 border-r-0 overflow-hidden'
+      )}>
+        <div className="flex flex-col space-y-3">
+          {[...Array(7)].map((_, i) => (
+            <Skeleton key={i} className="h-10 w-full rounded-xl" />
+          ))}
+        </div>
+      </aside>
+    );
+  }
+
+  return (
+    <>
+      {/* Desktop collapsible sidebar */}
+      <aside
+        className={cn(
+          'border-r border-border/80 hidden md:flex flex-col bg-card/50 backdrop-blur-sm sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto transition-all duration-200 shrink-0',
+          isOpen ? 'w-64 p-3 opacity-100' : 'w-0 p-0 border-r-0 opacity-0 overflow-hidden'
+        )}
+      >
+        {isOpen && renderContent(false)}
+      </aside>
+
+      {/* Mobile slide-over drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 md:hidden flex">
+          <div
+            className="fixed inset-0 bg-black/40 backdrop-blur-xs"
+            onClick={onCloseMobile}
+          />
+          <aside className="relative z-10 w-72 max-w-[85vw] bg-card border-r border-border h-full p-4 overflow-y-auto shadow-2xl flex flex-col">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/70">
+              <span className="text-sm font-bold text-foreground">Navigation</span>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 rounded-lg"
+                onClick={onCloseMobile}
+                aria-label="Close menu"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+            {renderContent(true)}
+          </aside>
+        </div>
+      )}
+    </>
   );
 }

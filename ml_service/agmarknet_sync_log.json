@@ -1,10 +1,13 @@
 {
-  "sync_id": "sync_1795370640",
-  "timestamp": "2026-11-22 23:34:00",
-  "status": "SUCCESS",
+  "sync_id": "sync_1797919654",
+  "timestamp": "2026-12-22T06:07:28.593016+00:00",
+  "status": "LIVE_API",
   "portal_connected": true,
-  "commodities_synced": 10,
-  "total_apmc_mandis": 40,
-  "arrival_date": "22-Nov-2026",
-  "file_updated": "C:\\Users\\Saksham\\Downloads\\AgriAssistSMS-main\\ml_service\\mandi_market_data.json"
+  "commodities_synced": 9,
+  "total_apmc_mandis": 63,
+  "raw_records_fetched": 500,
+  "history_rows_added": 59,
+  "arrival_date": "22-Dec-2026",
+  "file_updated": "C:\\Users\\Saksham\\Downloads\\Personal items\\wanna be projects\\AgriAssistSMS-main\\ml_service\\mandi_market_data.json",
+  "history_file": "C:\\Users\\Saksham\\Downloads\\Personal items\\wanna be projects\\AgriAssistSMS-main\\ml_service\\mandi_history.csv"
 }

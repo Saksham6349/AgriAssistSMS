@@ -3,84 +3,55 @@
     "crop": "Paddy (Dhan)",
     "category": "Cereals",
     "msp": 2300,
-    "base_price": 2408,
-    "volatility": 0.04,
-    "peak_months": [
-      10,
-      11,
-      12,
-      1
-    ],
-    "last_synced": "2026-11-22 23:34:00",
-    "arrival_date": "22-Nov-2026",
-    "source": "Agmarknet APMC Daily Bulletin",
+    "base_price": 2849,
+    "last_synced": "2026-12-22T06:07:28.593016+00:00",
+    "arrival_date": "22/12/2026",
+    "source": "data.gov.in Agmarknet API (Live)",
     "mandis": [
       {
-        "state": "Punjab",
-        "district": "Khanna",
-        "mandi": "Khanna APMC"
+        "state": "Andhra Pradesh",
+        "district": "Prakasam",
+        "mandi": "Santhamaguluru APMC",
+        "min_price": 2800,
+        "modal_price": 2850,
+        "max_price": 2880,
+        "arrival_date": "22/12/2026"
       },
       {
-        "state": "Haryana",
-        "district": "Karnal",
-        "mandi": "Karnal APMC"
-      },
-      {
-        "state": "Uttar Pradesh",
-        "district": "Lucknow",
-        "mandi": "Lucknow Mandi"
-      },
-      {
-        "state": "Bihar",
-        "district": "Patna",
-        "mandi": "Patna APMC"
-      },
-      {
-        "state": "West Bengal",
-        "district": "Burdwan",
-        "mandi": "Burdwan Mandi"
-      }
-    ]
-  },
-  {
-    "crop": "Wheat (Gehun)",
-    "category": "Cereals",
-    "msp": 2275,
-    "base_price": 2567,
-    "volatility": 0.035,
-    "peak_months": [
-      3,
-      4,
-      5
-    ],
-    "last_synced": "2026-11-22 23:34:00",
-    "arrival_date": "22-Nov-2026",
-    "source": "Agmarknet APMC Daily Bulletin",
-    "mandis": [
-      {
-        "state": "Madhya Pradesh",
-        "district": "Indore",
-        "mandi": "Indore Mandi"
-      },
-      {
-        "state": "Punjab",
-        "district": "Ludhiana",
-        "mandi": "Ludhiana APMC"
-      },
-      {
-        "state": "Uttar Pradesh",
-        "district": "Kanpur",
-        "mandi": "Kanpur Mandi"
+        "state": "Andhra Pradesh",
+        "district": "Eluru",
+        "mandi": "Kalidindi APMC",
+        "min_price": 2460,
+        "modal_price": 2460,
+        "max_price": 2460,
+        "arrival_date": "22/12/2026"
       },
       {
         "state": "Rajasthan",
         "district": "Kota",
-        "mandi": "Kota Bhamashah APMC"
+        "mandi": "Kota APMC",
+        "min_price": 4500,
+        "modal_price": 4500,
+        "max_price": 4500,
+        "arrival_date": "22/12/2026"
       },
       {
-        "state": "Haryana",
-        "district": "Sirsa",
-        "mandi": "Sirsa APMC"
+        "state": "Rajasthan",
+        "district": "Ganganagar",
+        "mandi": "Suratgarh APMC",
+        "min_price": 2030,
+        "modal_price": 2037,
+        "max_price": 2040,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Andhra Pradesh",
+        "district": "Nandyal",
+        "mandi": "Atmakur (Nandyal District) APMC",
+        "min_price": 2370,
+        "modal_price": 2400,
+        "max_price": 2440,
+        "arrival_date": "22/12/2026"
       }
     ]
   },
@@ -88,176 +59,19 @@
     "crop": "Maize (Makka)",
     "category": "Cereals",
     "msp": 2090,
-    "base_price": 2199,
-    "volatility": 0.05,
-    "peak_months": [
-      9,
-      10,
-      11
-    ],
-    "last_synced": "2026-11-22 23:34:00",
-    "arrival_date": "22-Nov-2026",
-    "source": "Agmarknet APMC Daily Bulletin",
+    "base_price": 2250,
+    "last_synced": "2026-12-22T06:07:28.593016+00:00",
+    "arrival_date": "22/12/2026",
+    "source": "data.gov.in Agmarknet API (Live)",
     "mandis": [
       {
-        "state": "Karnataka",
-        "district": "Davangere",
-        "mandi": "Davangere APMC"
-      },
-      {
-        "state": "Bihar",
-        "district": "Khagaria",
-        "mandi": "Gulabbagh APMC"
-      },
-      {
-        "state": "Telangana",
-        "district": "Nizamabad",
-        "mandi": "Nizamabad Mandi"
-      },
-      {
-        "state": "Madhya Pradesh",
-        "district": "Chhindwara",
-        "mandi": "Chhindwara Mandi"
-      }
-    ]
-  },
-  {
-    "crop": "Cotton (Kapas)",
-    "category": "Commercial",
-    "msp": 7121,
-    "base_price": 7413,
-    "volatility": 0.06,
-    "peak_months": [
-      10,
-      11,
-      12,
-      1,
-      2
-    ],
-    "last_synced": "2026-11-22 23:34:00",
-    "arrival_date": "22-Nov-2026",
-    "source": "Agmarknet APMC Daily Bulletin",
-    "mandis": [
-      {
-        "state": "Gujarat",
-        "district": "Rajkot",
-        "mandi": "Rajkot APMC"
-      },
-      {
-        "state": "Maharashtra",
-        "district": "Amravati",
-        "mandi": "Amravati Cotton Market"
-      },
-      {
-        "state": "Telangana",
-        "district": "Warangal",
-        "mandi": "Warangal APMC"
-      },
-      {
-        "state": "Punjab",
-        "district": "Abohar",
-        "mandi": "Abohar Mandi"
-      }
-    ]
-  },
-  {
-    "crop": "Chickpea (Chana)",
-    "category": "Pulses",
-    "msp": 5440,
-    "base_price": 6119,
-    "volatility": 0.045,
-    "peak_months": [
-      3,
-      4,
-      5
-    ],
-    "last_synced": "2026-11-22 23:34:00",
-    "arrival_date": "22-Nov-2026",
-    "source": "Agmarknet APMC Daily Bulletin",
-    "mandis": [
-      {
-        "state": "Madhya Pradesh",
-        "district": "Ujjain",
-        "mandi": "Ujjain Krishi Mandi"
-      },
-      {
-        "state": "Rajasthan",
-        "district": "Bikaner",
-        "mandi": "Bikaner APMC"
-      },
-      {
-        "state": "Maharashtra",
-        "district": "Akola",
-        "mandi": "Akola APMC"
-      },
-      {
-        "state": "Karnataka",
-        "district": "Gulbarga",
-        "mandi": "Kalaburagi APMC"
-      }
-    ]
-  },
-  {
-    "crop": "Soybean",
-    "category": "Oilseeds",
-    "msp": 4892,
-    "base_price": 4696,
-    "volatility": 0.055,
-    "peak_months": [
-      10,
-      11,
-      12
-    ],
-    "last_synced": "2026-11-22 23:34:00",
-    "arrival_date": "22-Nov-2026",
-    "source": "Agmarknet APMC Daily Bulletin",
-    "mandis": [
-      {
-        "state": "Madhya Pradesh",
-        "district": "Dewas",
-        "mandi": "Dewas Mandi"
-      },
-      {
-        "state": "Maharashtra",
-        "district": "Latur",
-        "mandi": "Latur APMC"
-      },
-      {
-        "state": "Rajasthan",
-        "district": "Baran",
-        "mandi": "Baran APMC"
-      }
-    ]
-  },
-  {
-    "crop": "Mustard (Sarson)",
-    "category": "Oilseeds",
-    "msp": 5650,
-    "base_price": 5890,
-    "volatility": 0.04,
-    "peak_months": [
-      2,
-      3,
-      4
-    ],
-    "last_synced": "2026-11-22 23:34:00",
-    "arrival_date": "22-Nov-2026",
-    "source": "Agmarknet APMC Daily Bulletin",
-    "mandis": [
-      {
-        "state": "Rajasthan",
-        "district": "Bharatpur",
-        "mandi": "Bharatpur APMC"
-      },
-      {
-        "state": "Haryana",
-        "district": "Rewari",
-        "mandi": "Rewari Mandi"
-      },
-      {
-        "state": "Uttar Pradesh",
-        "district": "Agra",
-        "mandi": "Agra Mandi"
+        "state": "Andhra Pradesh",
+        "district": "Nandyal",
+        "mandi": "Allagadda APMC",
+        "min_price": 2050,
+        "modal_price": 2250,
+        "max_price": 2400,
+        "arrival_date": "22/12/2026"
       }
     ]
   },
@@ -265,78 +79,109 @@
     "crop": "Tomato",
     "category": "Vegetables",
     "msp": 0,
-    "base_price": 1841,
-    "volatility": 0.18,
-    "peak_months": [
-      6,
-      7,
-      8,
-      11,
-      12
-    ],
-    "last_synced": "2026-11-22 23:34:00",
-    "arrival_date": "22-Nov-2026",
-    "source": "Agmarknet APMC Daily Bulletin",
+    "base_price": 2120,
+    "last_synced": "2026-12-22T06:07:28.593016+00:00",
+    "arrival_date": "22/12/2026",
+    "source": "data.gov.in Agmarknet API (Live)",
     "mandis": [
-      {
-        "state": "Karnataka",
-        "district": "Kolar",
-        "mandi": "Kolar Tomato APMC"
-      },
-      {
-        "state": "Maharashtra",
-        "district": "Nashik",
-        "mandi": "Nashik APMC"
-      },
-      {
-        "state": "Andhra Pradesh",
-        "district": "Madanapalle",
-        "mandi": "Madanapalle Market"
-      },
-      {
-        "state": "Delhi",
-        "district": "Azadpur",
-        "mandi": "Azadpur Subzi Mandi"
-      }
-    ]
-  },
-  {
-    "crop": "Onion (Pyaz)",
-    "category": "Vegetables",
-    "msp": 0,
-    "base_price": 2438,
-    "volatility": 0.15,
-    "peak_months": [
-      11,
-      12,
-      1,
-      2,
-      4,
-      5
-    ],
-    "last_synced": "2026-11-22 23:34:00",
-    "arrival_date": "22-Nov-2026",
-    "source": "Agmarknet APMC Daily Bulletin",
-    "mandis": [
-      {
-        "state": "Maharashtra",
-        "district": "Lasalgaon",
-        "mandi": "Lasalgaon Onion APMC"
-      },
       {
         "state": "Madhya Pradesh",
-        "district": "Khandwa",
-        "mandi": "Khandwa Mandi"
+        "district": "Mandsaur",
+        "mandi": "Garoth(F&V) APMC",
+        "min_price": 700,
+        "modal_price": 725,
+        "max_price": 775,
+        "arrival_date": "22/12/2026"
       },
       {
-        "state": "Karnataka",
-        "district": "Hubli",
-        "mandi": "Hubli APMC"
+        "state": "Punjab",
+        "district": "Sangrur",
+        "mandi": "Malerkotla APMC",
+        "min_price": 800,
+        "modal_price": 1900,
+        "max_price": 2200,
+        "arrival_date": "22/12/2026"
       },
       {
-        "state": "Delhi",
-        "district": "Azadpur",
-        "mandi": "Azadpur Mandi"
+        "state": "Tamil Nadu",
+        "district": "Erode",
+        "mandi": "Perundurai(Uzhavar Sandhai )",
+        "min_price": 2000,
+        "modal_price": 2100,
+        "max_price": 2200,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Dindigul",
+        "mandi": "Palani(Uzhavar Sandhai )",
+        "min_price": 1500,
+        "modal_price": 1650,
+        "max_price": 1800,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Kancheepuram",
+        "mandi": "Kancheepuram(Uzhavar Sandhai )",
+        "min_price": 2500,
+        "modal_price": 2750,
+        "max_price": 3000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Krishnagiri",
+        "mandi": "Avallapalli(Uzhavar Sandhai )",
+        "min_price": 2000,
+        "modal_price": 2250,
+        "max_price": 2500,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Madurai",
+        "mandi": "Anaiyur(Uzhavar Sandhai )",
+        "min_price": 2000,
+        "modal_price": 2250,
+        "max_price": 2500,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Namakkal",
+        "mandi": "Mohanur(Uzhavar Sandhai )",
+        "min_price": 2400,
+        "modal_price": 2700,
+        "max_price": 3000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Ranipet",
+        "mandi": "Arcot(Uzhavar Sandhai )",
+        "min_price": 2000,
+        "modal_price": 2000,
+        "max_price": 2000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Tirunelveli",
+        "mandi": "Kandiyaperi(Uzhavar Sandhai )",
+        "min_price": 2600,
+        "modal_price": 2700,
+        "max_price": 2800,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Dharmapuri",
+        "mandi": "A.Jattihalli(Uzhavar Sandhai )",
+        "min_price": 2000,
+        "modal_price": 2300,
+        "max_price": 2600,
+        "arrival_date": "22/12/2026"
       }
     ]
   },
@@ -344,36 +189,479 @@
     "crop": "Potato (Aloo)",
     "category": "Vegetables",
     "msp": 0,
-    "base_price": 1343,
-    "volatility": 0.12,
-    "peak_months": [
-      1,
-      2,
-      3
-    ],
-    "last_synced": "2026-11-22 23:34:00",
-    "arrival_date": "22-Nov-2026",
-    "source": "Agmarknet APMC Daily Bulletin",
+    "base_price": 4000,
+    "last_synced": "2026-12-22T06:07:28.593016+00:00",
+    "arrival_date": "22/12/2026",
+    "source": "data.gov.in Agmarknet API (Live)",
     "mandis": [
       {
-        "state": "Uttar Pradesh",
-        "district": "Farrukhabad",
-        "mandi": "Farrukhabad Mandi"
+        "state": "Haryana",
+        "district": "Sonipat",
+        "mandi": "Ganaur APMC",
+        "min_price": 1000,
+        "modal_price": 1200,
+        "max_price": 1500,
+        "arrival_date": "22/12/2026"
       },
       {
-        "state": "West Bengal",
-        "district": "Hooghly",
-        "mandi": "Hooghly APMC"
+        "state": "Keralam",
+        "district": "Kozhikode(Calicut)",
+        "mandi": "Kallachi Market",
+        "min_price": 2400,
+        "modal_price": 2600,
+        "max_price": 2800,
+        "arrival_date": "22/12/2026"
       },
+      {
+        "state": "Tamil Nadu",
+        "district": "Dharmapuri",
+        "mandi": "Pennagaram(Uzhavar Sandhai )",
+        "min_price": 3500,
+        "modal_price": 3750,
+        "max_price": 4000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Erode",
+        "mandi": "Periyar Nagar(Uzhavar Sandhai )",
+        "min_price": 4600,
+        "modal_price": 4800,
+        "max_price": 5000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Kallakurichi",
+        "mandi": "Sankarapuram(Uzhavar Sandhai )",
+        "min_price": 5000,
+        "modal_price": 5000,
+        "max_price": 5000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Kancheepuram",
+        "mandi": "Kundrathur(Uzhavar Sandhai )",
+        "min_price": 3000,
+        "modal_price": 3250,
+        "max_price": 3500,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Kancheepuram",
+        "mandi": "Padappai(Uzhavar Sandhai )",
+        "min_price": 3500,
+        "modal_price": 3850,
+        "max_price": 4200,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Krishnagiri",
+        "mandi": "Avallapalli(Uzhavar Sandhai )",
+        "min_price": 5500,
+        "modal_price": 5750,
+        "max_price": 6000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Krishnagiri",
+        "mandi": "Denkanikottai(Uzhavar Sandhai )",
+        "min_price": 2000,
+        "modal_price": 2250,
+        "max_price": 2500,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Krishnagiri",
+        "mandi": "Hosur(Uzhavar Sandhai )",
+        "min_price": 5500,
+        "modal_price": 5750,
+        "max_price": 6000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Madurai",
+        "mandi": "Anaiyur(Uzhavar Sandhai )",
+        "min_price": 5000,
+        "modal_price": 5300,
+        "max_price": 5600,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Madurai",
+        "mandi": "Anaiyur(Uzhavar Sandhai )",
+        "min_price": 4500,
+        "modal_price": 4750,
+        "max_price": 5000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Namakkal",
+        "mandi": "Paramathivelur(Uzhavar Sandhai )",
+        "min_price": 4500,
+        "modal_price": 5500,
+        "max_price": 6500,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Perambalur",
+        "mandi": "Perambalur(Uzhavar Sandhai )",
+        "min_price": 6000,
+        "modal_price": 6000,
+        "max_price": 6000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Ranipet",
+        "mandi": "Arcot(Uzhavar Sandhai )",
+        "min_price": 3000,
+        "modal_price": 3500,
+        "max_price": 4000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Salem",
+        "mandi": "Thammampatti (Uzhavar Sandhai )",
+        "min_price": 4500,
+        "modal_price": 4750,
+        "max_price": 5000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Theni",
+        "mandi": "Chinnamanur(Uzhavar Sandhai )",
+        "min_price": 4500,
+        "modal_price": 4500,
+        "max_price": 4500,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Theni",
+        "mandi": "Kambam(Uzhavar Sandhai )",
+        "min_price": 2600,
+        "modal_price": 2700,
+        "max_price": 2800,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Theni",
+        "mandi": "Kambam(Uzhavar Sandhai )",
+        "min_price": 4000,
+        "modal_price": 4000,
+        "max_price": 4000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Tirunelveli",
+        "mandi": "Melapalayam(Uzhavar Sandhai )",
+        "min_price": 3500,
+        "modal_price": 3750,
+        "max_price": 4000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Tirunelveli",
+        "mandi": "NGO Colony(Uzhavar Sandhai )",
+        "min_price": 2000,
+        "modal_price": 2400,
+        "max_price": 2800,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Tirunelveli",
+        "mandi": "Palayamkottai(Uzhavar Sandhai )",
+        "min_price": 2600,
+        "modal_price": 2700,
+        "max_price": 2800,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Thiruppur",
+        "mandi": "Tiruppur (North) (Uzhavar Sandhai )",
+        "min_price": 4500,
+        "modal_price": 4750,
+        "max_price": 5000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Dharmapuri",
+        "mandi": "A.Jattihalli(Uzhavar Sandhai )",
+        "min_price": 3200,
+        "modal_price": 3200,
+        "max_price": 3200,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Dharmapuri",
+        "mandi": "A.Jattihalli(Uzhavar Sandhai )",
+        "min_price": 4000,
+        "modal_price": 4000,
+        "max_price": 4000,
+        "arrival_date": "22/12/2026"
+      }
+    ]
+  },
+  {
+    "crop": "Wheat (Gehun)",
+    "category": "Cereals",
+    "msp": 2275,
+    "base_price": 2850,
+    "last_synced": "2026-12-22T06:07:28.593016+00:00",
+    "arrival_date": "22/12/2026",
+    "source": "data.gov.in Agmarknet API (Live)",
+    "mandis": [
+      {
+        "state": "Rajasthan",
+        "district": "Kota",
+        "mandi": "Kota APMC",
+        "min_price": 2850,
+        "modal_price": 2850,
+        "max_price": 2850,
+        "arrival_date": "22/12/2026"
+      }
+    ]
+  },
+  {
+    "crop": "Cotton (Kapas)",
+    "category": "Commercial",
+    "msp": 7121,
+    "base_price": 9650,
+    "last_synced": "2026-12-22T06:07:28.593016+00:00",
+    "arrival_date": "22/12/2026",
+    "source": "data.gov.in Agmarknet API (Live)",
+    "mandis": [
+      {
+        "state": "Rajasthan",
+        "district": "Ganganagar",
+        "mandi": "Suratgarh APMC",
+        "min_price": 9550,
+        "modal_price": 9650,
+        "max_price": 9705,
+        "arrival_date": "22/12/2026"
+      }
+    ]
+  },
+  {
+    "crop": "Onion (Pyaz)",
+    "category": "Vegetables",
+    "msp": 0,
+    "base_price": 7407,
+    "last_synced": "2026-12-22T06:07:28.593016+00:00",
+    "arrival_date": "22/12/2026",
+    "source": "data.gov.in Agmarknet API (Live)",
+    "mandis": [
       {
         "state": "Punjab",
-        "district": "Jalandhar",
-        "mandi": "Jalandhar Mandi"
+        "district": "Tarntaran",
+        "mandi": "Tarantaran APMC",
+        "min_price": 3600,
+        "modal_price": 3600,
+        "max_price": 3600,
+        "arrival_date": "22/12/2026"
       },
       {
-        "state": "Gujarat",
-        "district": "Deesa",
-        "mandi": "Deesa Potato Yard"
+        "state": "Tamil Nadu",
+        "district": "Dharmapuri",
+        "mandi": "Pennagaram(Uzhavar Sandhai )",
+        "min_price": 10000,
+        "modal_price": 10500,
+        "max_price": 11000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Kancheepuram",
+        "mandi": "Padappai(Uzhavar Sandhai )",
+        "min_price": 4000,
+        "modal_price": 4750,
+        "max_price": 5500,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Krishnagiri",
+        "mandi": "Denkanikottai(Uzhavar Sandhai )",
+        "min_price": 13000,
+        "modal_price": 13500,
+        "max_price": 14000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Namakkal",
+        "mandi": "Paramathivelur(Uzhavar Sandhai )",
+        "min_price": 4500,
+        "modal_price": 4750,
+        "max_price": 5000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Namakkal",
+        "mandi": "Rasipuram(Uzhavar Sandhai )",
+        "min_price": 6000,
+        "modal_price": 8000,
+        "max_price": 10000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Thanjavur",
+        "mandi": "Tirukattupalli(Uzhavar Sandhai )",
+        "min_price": 4600,
+        "modal_price": 4600,
+        "max_price": 4600,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Thanjavur",
+        "mandi": "Tirukattupalli(Uzhavar Sandhai )",
+        "min_price": 13000,
+        "modal_price": 13000,
+        "max_price": 13000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Madurai",
+        "mandi": "Palanganatham(Uzhavar Sandhai )",
+        "min_price": 4000,
+        "modal_price": 4750,
+        "max_price": 5500,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Salem",
+        "mandi": "Mettur(Uzhavar Sandhai )",
+        "min_price": 4500,
+        "modal_price": 4750,
+        "max_price": 5000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Salem",
+        "mandi": "Thathakapatti(Uzhavar Sandhai )",
+        "min_price": 9000,
+        "modal_price": 9500,
+        "max_price": 10000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Theni",
+        "mandi": "Chinnamanur(Uzhavar Sandhai )",
+        "min_price": 2500,
+        "modal_price": 3400,
+        "max_price": 4300,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Theni",
+        "mandi": "Theni(Uzhavar Sandhai )",
+        "min_price": 10000,
+        "modal_price": 11500,
+        "max_price": 13000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Tirunelveli",
+        "mandi": "Palayamkottai(Uzhavar Sandhai )",
+        "min_price": 10000,
+        "modal_price": 11000,
+        "max_price": 12000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Thiruppur",
+        "mandi": "Kangayam(Uzhavar Sandhai )",
+        "min_price": 3500,
+        "modal_price": 3500,
+        "max_price": 3500,
+        "arrival_date": "22/12/2026"
+      }
+    ]
+  },
+  {
+    "crop": "Soybean",
+    "category": "Oilseeds",
+    "msp": 4892,
+    "base_price": 9250,
+    "last_synced": "2026-12-22T06:07:28.593016+00:00",
+    "arrival_date": "22/12/2026",
+    "source": "data.gov.in Agmarknet API (Live)",
+    "mandis": [
+      {
+        "state": "Tamil Nadu",
+        "district": "Dindigul",
+        "mandi": "Palani(Uzhavar Sandhai )",
+        "min_price": 8000,
+        "modal_price": 9000,
+        "max_price": 10000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Madurai",
+        "mandi": "Anaiyur(Uzhavar Sandhai )",
+        "min_price": 9000,
+        "modal_price": 9500,
+        "max_price": 10000,
+        "arrival_date": "22/12/2026"
+      }
+    ]
+  },
+  {
+    "crop": "Chickpea (Chana)",
+    "category": "Pulses",
+    "msp": 5440,
+    "base_price": 5625,
+    "last_synced": "2026-12-22T06:07:28.593016+00:00",
+    "arrival_date": "22/12/2026",
+    "source": "data.gov.in Agmarknet API (Live)",
+    "mandis": [
+      {
+        "state": "Tamil Nadu",
+        "district": "Ranipet",
+        "mandi": "Ranipettai(Uzhavar Sandhai )",
+        "min_price": 5000,
+        "modal_price": 5000,
+        "max_price": 5000,
+        "arrival_date": "22/12/2026"
+      },
+      {
+        "state": "Tamil Nadu",
+        "district": "Salem",
+        "mandi": "Sooramangalam(Uzhavar Sandhai )",
+        "min_price": 6000,
+        "modal_price": 6250,
+        "max_price": 6500,
+        "arrival_date": "22/12/2026"
       }
     ]
   }

@@ -75,9 +75,26 @@ export function MarketPrices() {
     });
   };
 
-  // Selected crop ID for detail forecast
+  // Selected crop ID & region filter for live Agmarknet rates
   const [selectedCropId, setSelectedCropId] = useState<string>("wheat");
+  const [selectedState, setSelectedState] = useState<string>("");
   const [selectedDistrict, setSelectedDistrict] = useState<string>("");
+  const [liveStates, setLiveStates] = useState<string[]>([]);
+  const [liveDistrictsByState, setLiveDistrictsByState] = useState<Record<string, string[]>>({});
+  const [liveEntries, setLiveEntries] = useState<Array<{
+    crop: string;
+    category: string;
+    msp: number;
+    state: string;
+    district: string;
+    mandi: string;
+    min_price: number;
+    modal_price: number;
+    max_price: number;
+    arrival_date: string;
+    source: string;
+  }>>([]);
+  const [liveScope, setLiveScope] = useState<'district' | 'state' | 'all'>('all');
 
   // Sync with registered farmer when available
   useEffect(() => {
@@ -91,10 +108,29 @@ export function MarketPrices() {
         setSelectedCropId(match.id);
       }
     }
+    if (registeredFarmer?.state) {
+      setSelectedState(registeredFarmer.state);
+    }
     if (registeredFarmer?.district) {
       setSelectedDistrict(registeredFarmer.district);
     }
   }, [registeredFarmer]);
+
+  // Fetch real live Agmarknet rates filtered by State / District
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (selectedState) params.set("state", selectedState);
+    if (selectedDistrict) params.set("district", selectedDistrict);
+    fetch(`/api/mandi-rates?${params.toString()}`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (Array.isArray(data.states)) setLiveStates(data.states);
+        if (data.districtsByState) setLiveDistrictsByState(data.districtsByState);
+        if (Array.isArray(data.entries)) setLiveEntries(data.entries);
+        if (data.matchScope) setLiveScope(data.matchScope);
+      })
+      .catch(() => {});
+  }, [selectedState, selectedDistrict]);
 
   // Compute ML price forecast for selected crop
   const activeForecast: MandiPriceForecast = useMemo(() => {
@@ -549,6 +585,92 @@ export function MarketPrices() {
               })}
             </TableBody>
           </Table>
+        </CardContent>
+      </Card>
+
+      {/* Live Regional Mandi Rates (Filtered by State / District) */}
+      <Card className="border-border/80 shadow-sm">
+        <CardHeader className="pb-3 border-b bg-muted/20">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <CardTitle className="text-base font-bold flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-primary" />
+                Live Regional Mandi Rates (data.gov.in)
+              </CardTitle>
+              <CardDescription className="text-xs mt-0.5">
+                {liveScope === 'district' && selectedDistrict
+                  ? `Showing reported mandis in ${selectedDistrict}${selectedState ? `, ${selectedState}` : ''}`
+                  : liveScope === 'state' && selectedState
+                  ? `Showing reported mandis across ${selectedState}${selectedDistrict ? ` (no arrival reported today in ${selectedDistrict})` : ''}`
+                  : 'Filter by State and District to view local APMC market prices.'}
+              </CardDescription>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <select
+                value={selectedState}
+                onChange={(e) => {
+                  setSelectedState(e.target.value);
+                  setSelectedDistrict('');
+                }}
+                className="h-9 rounded-lg border border-input bg-background px-3 text-xs font-medium"
+                aria-label="Filter mandi rates by state"
+              >
+                <option value="">All States</option>
+                {liveStates.map((st) => (
+                  <option key={st} value={st}>{st}</option>
+                ))}
+              </select>
+
+              <select
+                value={selectedDistrict}
+                onChange={(e) => setSelectedDistrict(e.target.value)}
+                disabled={!selectedState}
+                className="h-9 rounded-lg border border-input bg-background px-3 text-xs font-medium disabled:opacity-50"
+                aria-label="Filter mandi rates by district"
+              >
+                <option value="">All Districts</option>
+                {(liveDistrictsByState[selectedState] || []).map((dist) => (
+                  <option key={dist} value={dist}>{dist}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </CardHeader>
+
+        <CardContent className="p-0 overflow-x-auto">
+          {liveEntries.length === 0 ? (
+            <div className="p-6 text-center text-xs text-muted-foreground">
+              No live mandi rates found for this filter. Try selecting All Districts or syncing latest rates.
+            </div>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-muted/20 text-xs">
+                  <TableHead>Commodity</TableHead>
+                  <TableHead>Mandi (APMC)</TableHead>
+                  <TableHead>District, State</TableHead>
+                  <TableHead className="text-right">Min</TableHead>
+                  <TableHead className="text-right">Modal</TableHead>
+                  <TableHead className="text-right">Max</TableHead>
+                  <TableHead className="text-right">Date</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {liveEntries.slice(0, 25).map((entry, idx) => (
+                  <TableRow key={`${entry.crop}-${entry.mandi}-${idx}`} className="text-xs">
+                    <TableCell className="font-semibold text-foreground">{entry.crop}</TableCell>
+                    <TableCell>{entry.mandi}</TableCell>
+                    <TableCell className="text-muted-foreground">{entry.district}, {entry.state}</TableCell>
+                    <TableCell className="text-right font-mono">₹{entry.min_price.toLocaleString("en-IN")}</TableCell>
+                    <TableCell className="text-right font-mono font-bold text-primary">₹{entry.modal_price.toLocaleString("en-IN")}</TableCell>
+                    <TableCell className="text-right font-mono">₹{entry.max_price.toLocaleString("en-IN")}</TableCell>
+                    <TableCell className="text-right text-[11px] text-muted-foreground">{entry.arrival_date}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
         </CardContent>
       </Card>
     </div>

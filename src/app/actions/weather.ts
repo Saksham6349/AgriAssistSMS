@@ -18,7 +18,7 @@ export async function fetchWeatherData(location: string): Promise<any> {
     const WEATHER_URL = `https://api.openweathermap.org/data/2.5/forecast?lat={lat}&lon={lon}&appid=${apiKey}&units=metric`;
 
     try {
-        const geoResponse = await fetch(GEO_URL);
+        const geoResponse = await fetch(GEO_URL, { signal: AbortSignal.timeout(8000) });
         const geoData = await geoResponse.json();
 
         if (!geoData || geoData.length === 0) {
@@ -26,7 +26,7 @@ export async function fetchWeatherData(location: string): Promise<any> {
         }
 
         const { lat, lon } = geoData[0];
-        const weatherResponse = await fetch(WEATHER_URL.replace('{lat}', lat).replace('{lon}', lon));
+        const weatherResponse = await fetch(WEATHER_URL.replace('{lat}', lat).replace('{lon}', lon), { signal: AbortSignal.timeout(8000) });
         const weatherData = await weatherResponse.json();
 
         if (weatherData.cod !== "200") {

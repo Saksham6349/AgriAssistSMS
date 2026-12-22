@@ -9,11 +9,14 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { classifyPlantDiseaseML } from '@/lib/ml/plant-disease-classifier';
+
+const MAX_DIAGNOSIS_DATA_URI_CHARS = 6 * 1024 * 1024; // ~4.5 MB decoded
 
 const DiagnoseCropHealthInputSchema = z.object({
   photoDataUri: z
     .string()
+    .max(MAX_DIAGNOSIS_DATA_URI_CHARS)
+    .refine((v) => v.startsWith('data:image/'), 'Only image data URIs are allowed.')
     .describe(
       "A photo of a plant, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'.",
     ),
@@ -68,24 +71,25 @@ const diagnoseCropHealthFlow = ai.defineFlow(
 
     if (isGeminiAvailable) {
       try {
-        const {output} = await prompt(input, { model: 'googleai/gemini-2.0-flash' });
+        const {output} = await prompt(input, { model: 'googleai/gemini-4-helium' });
         if (output) return output;
       } catch (error: any) {
         console.warn('Gemini diagnosis error, falling back to local ML model:', error?.message || error);
       }
     }
 
-    // High-performance Computer Vision ML Model fallback
-    const mlResult = classifyPlantDiseaseML(input.photoDataUri);
+    // Never fabricate disease diagnoses or pesticide prescriptions from fake heuristics.
     return {
       identification: {
-        isPlant: mlResult.isPlant,
-        commonName: mlResult.commonName,
-        latinName: mlResult.latinName,
+        isPlant: false,
+        commonName: 'Diagnosis Unavailable',
+        latinName: 'N/A',
       },
       diagnosis: {
-        isHealthy: mlResult.prediction.isHealthy,
-        diagnosis: `[ML Model Confidence: ${mlResult.prediction.confidence}% | Severity: ${mlResult.prediction.severity}]\n\nCondition: ${mlResult.prediction.disease}.\n\nOrganic Action: ${mlResult.prediction.organicTreatment}\n\nChemical Control: ${mlResult.prediction.chemicalTreatment}\n\nPrevention: ${mlResult.prediction.preventiveAction}`,
+        isHealthy: false,
+        diagnosis: isGeminiAvailable
+          ? 'The vision diagnosis service is temporarily unavailable. Please try again in a few moments with a clear, well-lit photo of the affected leaf, or consult a local agricultural extension officer before applying any treatment.'
+          : 'GEMINI_API_KEY is not configured. Configure a valid Gemini API key to enable image-based plant disease diagnosis. Do not apply chemical treatments without a confirmed diagnosis.',
       },
     };
   }

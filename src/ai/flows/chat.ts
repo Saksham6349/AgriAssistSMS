@@ -9,19 +9,26 @@
 
 import { ai } from '@/ai/genkit';
 import { getWeatherSummary, getMarketPrices, getAgricultureNews } from '@/ai/tools/agri-tools';
+import { verifyServerAuth } from '@/lib/auth-server';
 import { z } from 'zod';
+
+const MAX_MEDIA_DATA_URI_CHARS = 6 * 1024 * 1024; // ~4.5 MB decoded
 
 const ChatInputSchema = z.object({
   history: z.array(
     z.object({
       role: z.enum(['user', 'model']),
-      content: z.array(z.object({ text: z.string() })),
+      content: z.array(z.object({ text: z.string().max(4000) })),
     })
-  ),
-  prompt: z.string(),
-  imageDataUri: z.string().optional().describe(
+  ).max(30),
+  prompt: z.string().min(1).max(4000),
+  imageDataUri: z.string().max(MAX_MEDIA_DATA_URI_CHARS).refine(
+    (v) => v.startsWith('data:image/'),
+    'Only image data URIs are supported.'
+  ).optional().describe(
     "An optional image file, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
   ),
+  idToken: z.string().optional().describe('Legacy optional token.'),
 });
 export type ChatInput = z.infer<typeof ChatInputSchema>;
 
@@ -49,6 +56,7 @@ You MUST adhere to the following rules strictly:
 Your primary goal is accuracy and farmer safety.`;
 
 export async function chat(input: ChatInput): Promise<ChatOutput> {
+  await verifyServerAuth(input.idToken);
   const { history, prompt, imageDataUri } = input;
   const apiKey = process.env.GEMINI_API_KEY;
 
@@ -63,7 +71,7 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
     }
 
     const response = await ai.generate({
-      model: 'googleai/gemini-2.0-flash',
+      model: 'googleai/gemini-4-helium',
       system: systemPrompt,
       tools: [getWeatherSummary, getMarketPrices, getAgricultureNews],
       messages: history.map((h) => ({

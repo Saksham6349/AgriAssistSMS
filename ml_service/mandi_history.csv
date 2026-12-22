@@ -1,0 +1,60 @@
+arrival_date,commodity,state,district,market,min_price,modal_price,max_price
+22/12/2026,Paddy (Dhan),Andhra Pradesh,Prakasam,Santhamaguluru APMC,2800,2850,2880
+22/12/2026,Maize (Makka),Andhra Pradesh,Nandyal,Allagadda APMC,2050,2250,2400
+22/12/2026,Tomato,Madhya Pradesh,Mandsaur,Garoth(F&V) APMC,700,725,775
+22/12/2026,Paddy (Dhan),Andhra Pradesh,Eluru,Kalidindi APMC,2460,2460,2460
+22/12/2026,Potato (Aloo),Haryana,Sonipat,Ganaur APMC,1000,1200,1500
+22/12/2026,Wheat (Gehun),Rajasthan,Kota,Kota APMC,2850,2850,2850
+22/12/2026,Paddy (Dhan),Rajasthan,Kota,Kota APMC,4500,4500,4500
+22/12/2026,Paddy (Dhan),Rajasthan,Ganganagar,Suratgarh APMC,2030,2037,2040
+22/12/2026,Cotton (Kapas),Rajasthan,Ganganagar,Suratgarh APMC,9550,9650,9705
+22/12/2026,Potato (Aloo),Keralam,Kozhikode(Calicut),Kallachi Market,2400,2600,2800
+22/12/2026,Paddy (Dhan),Andhra Pradesh,Nandyal,Atmakur (Nandyal District) APMC,2370,2400,2440
+22/12/2026,Tomato,Punjab,Sangrur,Malerkotla APMC,800,1900,2200
+22/12/2026,Onion (Pyaz),Punjab,Tarntaran,Tarantaran APMC,3600,3600,3600
+22/12/2026,Tomato,Tamil Nadu,Erode,Perundurai(Uzhavar Sandhai ),2000,2100,2200
+22/12/2026,Potato (Aloo),Tamil Nadu,Dharmapuri,Pennagaram(Uzhavar Sandhai ),3500,3750,4000
+22/12/2026,Onion (Pyaz),Tamil Nadu,Dharmapuri,Pennagaram(Uzhavar Sandhai ),10000,10500,11000
+22/12/2026,Soybean,Tamil Nadu,Dindigul,Palani(Uzhavar Sandhai ),8000,9000,10000
+22/12/2026,Tomato,Tamil Nadu,Dindigul,Palani(Uzhavar Sandhai ),1500,1650,1800
+22/12/2026,Potato (Aloo),Tamil Nadu,Erode,Periyar Nagar(Uzhavar Sandhai ),4600,4800,5000
+22/12/2026,Potato (Aloo),Tamil Nadu,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),5000,5000,5000
+22/12/2026,Tomato,Tamil Nadu,Kancheepuram,Kancheepuram(Uzhavar Sandhai ),2500,2750,3000
+22/12/2026,Potato (Aloo),Tamil Nadu,Kancheepuram,Kundrathur(Uzhavar Sandhai ),3000,3250,3500
+22/12/2026,Onion (Pyaz),Tamil Nadu,Kancheepuram,Padappai(Uzhavar Sandhai ),4000,4750,5500
+22/12/2026,Potato (Aloo),Tamil Nadu,Kancheepuram,Padappai(Uzhavar Sandhai ),3500,3850,4200
+22/12/2026,Tomato,Tamil Nadu,Krishnagiri,Avallapalli(Uzhavar Sandhai ),2000,2250,2500
+22/12/2026,Potato (Aloo),Tamil Nadu,Krishnagiri,Avallapalli(Uzhavar Sandhai ),5500,5750,6000
+22/12/2026,Potato (Aloo),Tamil Nadu,Krishnagiri,Denkanikottai(Uzhavar Sandhai ),2000,2250,2500
+22/12/2026,Onion (Pyaz),Tamil Nadu,Krishnagiri,Denkanikottai(Uzhavar Sandhai ),13000,13500,14000
+22/12/2026,Potato (Aloo),Tamil Nadu,Krishnagiri,Hosur(Uzhavar Sandhai ),5500,5750,6000
+22/12/2026,Soybean,Tamil Nadu,Madurai,Anaiyur(Uzhavar Sandhai ),9000,9500,10000
+22/12/2026,Potato (Aloo),Tamil Nadu,Madurai,Anaiyur(Uzhavar Sandhai ),5000,5300,5600
+22/12/2026,Tomato,Tamil Nadu,Madurai,Anaiyur(Uzhavar Sandhai ),2000,2250,2500
+22/12/2026,Tomato,Tamil Nadu,Namakkal,Mohanur(Uzhavar Sandhai ),2400,2700,3000
+22/12/2026,Onion (Pyaz),Tamil Nadu,Namakkal,Paramathivelur(Uzhavar Sandhai ),4500,4750,5000
+22/12/2026,Potato (Aloo),Tamil Nadu,Namakkal,Paramathivelur(Uzhavar Sandhai ),4500,5500,6500
+22/12/2026,Onion (Pyaz),Tamil Nadu,Namakkal,Rasipuram(Uzhavar Sandhai ),6000,8000,10000
+22/12/2026,Onion (Pyaz),Tamil Nadu,Thanjavur,Tirukattupalli(Uzhavar Sandhai ),4600,4600,4600
+22/12/2026,Onion (Pyaz),Tamil Nadu,Madurai,Palanganatham(Uzhavar Sandhai ),4000,4750,5500
+22/12/2026,Potato (Aloo),Tamil Nadu,Perambalur,Perambalur(Uzhavar Sandhai ),6000,6000,6000
+22/12/2026,Potato (Aloo),Tamil Nadu,Ranipet,Arcot(Uzhavar Sandhai ),3000,3500,4000
+22/12/2026,Tomato,Tamil Nadu,Ranipet,Arcot(Uzhavar Sandhai ),2000,2000,2000
+22/12/2026,Chickpea (Chana),Tamil Nadu,Ranipet,Ranipettai(Uzhavar Sandhai ),5000,5000,5000
+22/12/2026,Onion (Pyaz),Tamil Nadu,Salem,Mettur(Uzhavar Sandhai ),4500,4750,5000
+22/12/2026,Chickpea (Chana),Tamil Nadu,Salem,Sooramangalam(Uzhavar Sandhai ),6000,6250,6500
+22/12/2026,Potato (Aloo),Tamil Nadu,Salem,Thammampatti (Uzhavar Sandhai ),4500,4750,5000
+22/12/2026,Onion (Pyaz),Tamil Nadu,Salem,Thathakapatti(Uzhavar Sandhai ),9000,9500,10000
+22/12/2026,Onion (Pyaz),Tamil Nadu,Theni,Chinnamanur(Uzhavar Sandhai ),2500,3400,4300
+22/12/2026,Potato (Aloo),Tamil Nadu,Theni,Chinnamanur(Uzhavar Sandhai ),4500,4500,4500
+22/12/2026,Potato (Aloo),Tamil Nadu,Theni,Kambam(Uzhavar Sandhai ),2600,2700,2800
+22/12/2026,Onion (Pyaz),Tamil Nadu,Theni,Theni(Uzhavar Sandhai ),10000,11500,13000
+22/12/2026,Tomato,Tamil Nadu,Tirunelveli,Kandiyaperi(Uzhavar Sandhai ),2600,2700,2800
+22/12/2026,Potato (Aloo),Tamil Nadu,Tirunelveli,Melapalayam(Uzhavar Sandhai ),3500,3750,4000
+22/12/2026,Potato (Aloo),Tamil Nadu,Tirunelveli,NGO Colony(Uzhavar Sandhai ),2000,2400,2800
+22/12/2026,Potato (Aloo),Tamil Nadu,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),2600,2700,2800
+22/12/2026,Onion (Pyaz),Tamil Nadu,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),10000,11000,12000
+22/12/2026,Onion (Pyaz),Tamil Nadu,Thiruppur,Kangayam(Uzhavar Sandhai ),3500,3500,3500
+22/12/2026,Potato (Aloo),Tamil Nadu,Thiruppur,Tiruppur (North) (Uzhavar Sandhai ),4500,4750,5000
+22/12/2026,Potato (Aloo),Tamil Nadu,Dharmapuri,A.Jattihalli(Uzhavar Sandhai ),3200,3200,3200
+22/12/2026,Tomato,Tamil Nadu,Dharmapuri,A.Jattihalli(Uzhavar Sandhai ),2000,2300,2600

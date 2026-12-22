@@ -12,9 +12,14 @@ export async function getFertilizerRecommendation(
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 1200);
 
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (process.env.ML_SERVICE_API_KEY) {
+      headers['X-API-Key'] = process.env.ML_SERVICE_API_KEY;
+    }
+
     const response = await fetch(`${pythonApiUrl}/predict/fertilizer`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify(input),
       signal: controller.signal,
     });

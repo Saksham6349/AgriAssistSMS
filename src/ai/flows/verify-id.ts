@@ -9,14 +9,23 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {verifyServerAuth} from '@/lib/auth-server';
 import {z} from 'genkit';
+
+const MAX_ID_DATA_URI_CHARS = 6 * 1024 * 1024; // ~4.5 MB decoded
 
 const VerifyIdInputSchema = z.object({
   photoDataUri: z
     .string()
+    .max(MAX_ID_DATA_URI_CHARS)
+    .refine(
+      (v) => v.startsWith('data:image/') || v.startsWith('data:application/pdf'),
+      'Only image or PDF data URIs are allowed.'
+    )
     .describe(
       "A photo or PDF of a government-issued ID, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
+  idToken: z.string().optional().describe('Legacy optional token.'),
 });
 export type VerifyIdInput = z.infer<typeof VerifyIdInputSchema>;
 
@@ -71,6 +80,7 @@ const verifyIdFlow = ai.defineFlow(
     outputSchema: VerifyIdOutputSchema,
   },
   async input => {
+    await verifyServerAuth(input.idToken);
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey || apiKey === 'your_gemini_api_key' || apiKey === 'dummy-key-placeholder' || apiKey.startsWith('your_')) {
       return {
@@ -81,7 +91,7 @@ const verifyIdFlow = ai.defineFlow(
     }
 
     try {
-      const {output} = await prompt(input, { model: 'googleai/gemini-2.0-flash' });
+      const {output} = await prompt(input, { model: 'googleai/gemini-4-helium' });
       return output || {
         isIdCard: false,
         reason: 'The verification model could not determine document validity.',

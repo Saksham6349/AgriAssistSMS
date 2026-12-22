@@ -52,7 +52,7 @@ async function fetchWeatherDataForTool(location: string): Promise<string> {
     if (!openWeatherApiKey) {
       return "OpenWeather API key is not configured. I cannot fetch live weather data.";
     }
-    const geoResponse = await fetch(`https://api.openweathermap.org/geo/1.0/direct?q=${encodeURIComponent(normalizedLocation)}&limit=1&appid=${openWeatherApiKey}`);
+    const geoResponse = await fetch(`https://api.openweathermap.org/geo/1.0/direct?q=${encodeURIComponent(normalizedLocation)}&limit=1&appid=${openWeatherApiKey}`, { signal: AbortSignal.timeout(8000) });
     if (!geoResponse.ok) {
       return `Failed to geocode location '${normalizedLocation}'. The API key might be invalid or inactive.`;
     }
@@ -62,7 +62,7 @@ async function fetchWeatherDataForTool(location: string): Promise<string> {
     }
     const { lat, lon } = geoData[0];
   
-    const forecastResponse = await fetch(`https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=metric&appid=${openWeatherApiKey}`);
+    const forecastResponse = await fetch(`https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=metric&appid=${openWeatherApiKey}`, { signal: AbortSignal.timeout(8000) });
     if (!forecastResponse.ok) {
        return "Failed to fetch weather data.";
     }
@@ -157,7 +157,7 @@ export const getAgricultureNews = ai.defineTool(
         const url = `https://newsapi.org/v2/top-headlines?country=${encodeURIComponent(normalizedCountry)}&category=science&q=agriculture&pageSize=5&apiKey=${newsApiKey}`;
         
         try {
-            const response = await fetch(url);
+            const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
             if (!response.ok) {
                 const errorData = await response.json();
                 return `Failed to fetch news. Status: ${response.status}. Message: ${errorData.message}`;

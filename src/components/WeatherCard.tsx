@@ -132,11 +132,11 @@ export function WeatherCard() {
   
   useEffect(() => {
     if (registeredFarmer) {
-      const fullLocation = `${registeredFarmer.village}, ${registeredFarmer.district}`;
+      const fullLocation = [registeredFarmer.village, registeredFarmer.district, registeredFarmer.state].filter(Boolean).join(', ');
       setLocation(fullLocation);
       const farmerLang = (isFarmerPortal && farmerContext?.language) ? farmerContext.language : registeredFarmer.language;
       setLanguage(farmerLang || 'English');
-      if (registeredFarmer.village && registeredFarmer.district) {
+      if (registeredFarmer.village || registeredFarmer.district) {
         getForecastForLocation(fullLocation, farmerLang || 'English');
       }
     } else {

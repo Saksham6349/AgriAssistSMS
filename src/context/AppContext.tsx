@@ -3,7 +3,6 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import type { FarmerData } from '@/components/UserManagement';
 import type { SmsMessage } from '@/components/SmsHistory';
-import { FirebaseErrorListener } from '@/components/FirebaseErrorListener';
 
 import en from '@/translations/en.json';
 
@@ -45,7 +44,13 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     try {
       const savedFarmer = localStorage.getItem('agri_registered_farmer');
       if (savedFarmer) {
-        setRegisteredFarmerState(JSON.parse(savedFarmer));
+        const parsedFarmer = JSON.parse(savedFarmer);
+        // Strip any legacy idProof persisted by older builds
+        if (parsedFarmer && typeof parsedFarmer === 'object' && 'idProof' in parsedFarmer) {
+          delete parsedFarmer.idProof;
+          localStorage.setItem('agri_registered_farmer', JSON.stringify(parsedFarmer));
+        }
+        setRegisteredFarmerState(parsedFarmer);
       }
       const savedSms = localStorage.getItem('agri_sms_history');
       if (savedSms) {
@@ -63,7 +68,9 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     setRegisteredFarmerState(farmer);
     try {
       if (farmer) {
-        localStorage.setItem('agri_registered_farmer', JSON.stringify(farmer));
+        // Never persist sensitive government ID proofs (base64 images/PDFs) in browser localStorage
+        const { idProof: _omittedIdProof, ...safeFarmer } = farmer;
+        localStorage.setItem('agri_registered_farmer', JSON.stringify(safeFarmer));
       } else {
         localStorage.removeItem('agri_registered_farmer');
       }
@@ -100,7 +107,6 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   return (
     <AppContext.Provider value={value}>
       {children}
-      <FirebaseErrorListener />
     </AppContext.Provider>
   );
 };
