@@ -1,13 +1,10 @@
 {
-  "sync_id": "sync_1797919654",
-  "timestamp": "2026-12-22T06:07:28.593016+00:00",
-  "status": "LIVE_API",
-  "portal_connected": true,
-  "commodities_synced": 9,
-  "total_apmc_mandis": 63,
-  "raw_records_fetched": 500,
-  "history_rows_added": 59,
+  "sync_id": "sync_1797922659",
+  "timestamp": "2026-12-22T06:57:39.827715+00:00",
+  "status": "OFFLINE_NO_API_KEY",
+  "portal_connected": false,
+  "commodities_synced": 0,
+  "total_apmc_mandis": 0,
   "arrival_date": "22-Dec-2026",
-  "file_updated": "C:\\Users\\Saksham\\Downloads\\Personal items\\wanna be projects\\AgriAssistSMS-main\\ml_service\\mandi_market_data.json",
-  "history_file": "C:\\Users\\Saksham\\Downloads\\Personal items\\wanna be projects\\AgriAssistSMS-main\\ml_service\\mandi_history.csv"
+  "note": "DATA_GOV_IN_API_KEY is not set. Existing snapshot was left unchanged (register at https://data.gov.in for live Agmarknet API access)."
 }
