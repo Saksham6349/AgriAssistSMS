@@ -128,7 +128,8 @@ const sendSmsFlow = ai.defineFlow(
     await verifyServerAuth(input.idToken);
 
     let { to, message } = input;
-    const { accountSid, authToken, messagingServiceSid } = twilioConfig;
+    const { accountSid, authToken, messagingServiceSid, phoneNumber } = twilioConfig;
+    const fromNumber = phoneNumber?.trim();
 
     const isMsg91Configured = Boolean(
       process.env.MSG91_AUTH_KEY?.trim() &&
@@ -136,13 +137,16 @@ const sendSmsFlow = ai.defineFlow(
       !process.env.MSG91_AUTH_KEY.includes('your_')
     );
 
+    const hasMessagingService = Boolean(
+      messagingServiceSid && !messagingServiceSid.includes('xxxx') && !messagingServiceSid.includes('your_')
+    );
+
     const isTwilioConfigured = Boolean(
       accountSid &&
       authToken &&
-      messagingServiceSid &&
       !accountSid.includes('xxxx') &&
       !authToken.includes('your_') &&
-      !messagingServiceSid.includes('xxxx')
+      (hasMessagingService || Boolean(fromNumber))
     );
 
     message = message.trim();
@@ -188,7 +192,9 @@ const sendSmsFlow = ai.defineFlow(
         const statusCallback = process.env.TWILIO_STATUS_CALLBACK_URL?.trim();
         const twilioMessage = await client.messages.create({
           body: message,
-          messagingServiceSid: messagingServiceSid,
+          ...(hasMessagingService
+            ? { messagingServiceSid }
+            : { from: fromNumber }),
           to: to,
           ...(statusCallback ? { statusCallback } : {}),
         });
