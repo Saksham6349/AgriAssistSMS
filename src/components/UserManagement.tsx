@@ -395,7 +395,7 @@ export function UserManagement({ isAdmin = false }: { isAdmin?: boolean }) {
         village: data.village.trim(),
         crop: data.crop.trim(),
         secondaryCrop: (data.secondaryCrop || '').trim(),
-        language: data.language.trim(),
+        language: (data.language || '').trim() || 'English',
         prefersVoice: Boolean(data.prefersVoice),
       }),
     });
@@ -419,14 +419,19 @@ export function UserManagement({ isAdmin = false }: { isAdmin?: boolean }) {
 
     startRegisterTransition(async () => {
       let savedInDb = false;
+      let dbError = '';
       try {
         await registerFarmerInMongoDB(formData);
         savedInDb = true;
       } catch (error: any) {
-        console.warn("MongoDB registration skipped or offline:", error?.message || error);
+        dbError = error?.message || 'Could not reach database.';
+        console.warn("MongoDB registration skipped or offline:", dbError);
       }
 
-      setRegisteredFarmer(formData);
+      setRegisteredFarmer({
+        ...formData,
+        language: (formData.language || '').trim() || 'English',
+      });
 
       if (savedInDb) {
         toast({
@@ -435,8 +440,9 @@ export function UserManagement({ isAdmin = false }: { isAdmin?: boolean }) {
         });
       } else {
         toast({
-          title: "Farmer Active for This Session",
-          description: `${formData.name} is ready for SMS alerts. (Add MONGODB_URI in .env to persist to MongoDB)`,
+          variant: "destructive",
+          title: "Saved Locally Only",
+          description: `${formData.name} is active for this session, but database save failed: ${dbError}`,
         });
       }
     });
