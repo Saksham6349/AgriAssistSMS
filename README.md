@@ -75,7 +75,8 @@ Copy `.env.example` to `.env` and fill in your credentials:
 - **Admin Login:** `APP_MODE=both`, `AUTH_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`
 - **APIs:** `GEMINI_API_KEY`, `DATA_GOV_IN_API_KEY`, `OPENWEATHER_API_KEY`, `NEWS_API_KEY`
 - **Rate Limiting (optional locally):** `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`
-- **SMS / Voice (optional locally — uses Simulator Mode in dev):** `MSG91_*` or `TWILIO_*`
+- **Twilio Trial Note:** `sendSms` automatically falls back to `from: TWILIO_PHONE_NUMBER` when `TWILIO_MESSAGING_SERVICE_SID` is not set. Note that Twilio's free *Limited Trial* blocks custom SMS bodies (`572006`) and custom inline `twiml` voice parameters — upgrade Twilio (pay-as-you-go) or plug in **MSG91** (India DLT) for live production delivery.
+- **Database Note:** Add `0.0.0.0/0` (or your host IPs) under MongoDB Atlas **Network Access** so both local networks and Vercel can connect.
 - **Internal Security:** `CRON_SECRET`, `ML_SERVICE_URL=http://localhost:8000`, `ML_SERVICE_API_KEY`, `ALLOWED_ORIGINS=http://localhost:9002`
 
 ### 3. Run Locally
