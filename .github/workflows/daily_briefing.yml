@@ -16,6 +16,13 @@ jobs:
             echo "Skipping: ADMIN_SITE_URL and CRON_SECRET repository secrets are not configured yet."
             exit 0
           fi
-          curl --fail --silent --show-error \
+          response=$(curl --silent --show-error --max-time 90 \
+            -w "\nHTTP_STATUS:%{http_code}" \
             -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
-            "${{ secrets.ADMIN_SITE_URL }}/api/cron/daily-briefing"
+            "${{ secrets.ADMIN_SITE_URL }}/api/cron/daily-briefing")
+          body=$(echo "$response" | sed '$d')
+          code=$(echo "$response" | tail -n1 | sed 's/HTTP_STATUS://')
+          echo "Response ($code): $body"
+          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+            exit 1
+          fi
