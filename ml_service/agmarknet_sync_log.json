@@ -1,10 +1,10 @@
 {
-  "sync_id": "sync_1798442188",
-  "timestamp": "2026-12-28T07:16:28.335786+00:00",
+  "sync_id": "sync_1798529740",
+  "timestamp": "2026-12-29T07:35:40.952494+00:00",
   "status": "OFFLINE_NO_API_KEY",
   "portal_connected": false,
   "commodities_synced": 0,
   "total_apmc_mandis": 0,
-  "arrival_date": "28-Dec-2026",
+  "arrival_date": "29-Dec-2026",
   "note": "DATA_GOV_IN_API_KEY is not set. Existing snapshot was left unchanged (register at https://data.gov.in for live Agmarknet API access)."
 }
